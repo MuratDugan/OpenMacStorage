@@ -133,8 +133,12 @@ struct OpenMacStorageApp: App {
         NSApp.orderFrontStandardAboutPanel(options: [
             NSApplication.AboutPanelOptionKey.credits: creditsString,
             NSApplication.AboutPanelOptionKey.applicationName: "OpenMacStorage",
-            NSApplication.AboutPanelOptionKey.applicationVersion: "1.0",
-            NSApplication.AboutPanelOptionKey.version: "1",
+            // Read from Info.plist (set in scripts/make-app.sh) so the panel
+            // always matches the bundle.
+            NSApplication.AboutPanelOptionKey.applicationVersion:
+                Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "",
+            NSApplication.AboutPanelOptionKey.version:
+                Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
             NSApplication.AboutPanelOptionKey(rawValue: "Copyright"):
                 "© 2026 Murat Duğan. MIT License."
         ])

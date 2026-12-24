@@ -17,15 +17,12 @@ Grab the latest **`OpenMacStorage.dmg`** from the
 [Releases page](https://github.com/MuratDugan/OpenMacStorage/releases) and drag
 the app into Applications.
 
-Because the app isn't notarized by Apple's developer programme, macOS will
-warn you the first time you open it. Either:
+The app is signed with a Developer ID certificate and notarized by Apple, so it
+opens without Gatekeeper warnings. macOS only shows its standard prompt for
+apps downloaded from the internet.
 
-1. **Right-click → Open** in Finder (instead of double-clicking), or
-2. After the warning, go to **System Settings → Privacy & Security** and click
-   **Open Anyway**.
-
-This is the standard Gatekeeper flow for open-source apps; the source code is
-right here in this repo if you want to verify it before running.
+On first launch the app asks for Full Disk Access. Without it, parts of
+`~/Library` cannot be scanned.
 
 ## About this project (a note from the author)
 
